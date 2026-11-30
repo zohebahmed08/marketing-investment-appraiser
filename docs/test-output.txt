@@ -1,0 +1,77 @@
+
+ RUN  v5.1.2 /home/claude/marketing-investment-appraiser
+
+ ✓ src/lib/__tests__/support.test.js > Statistics > [Excel PERCENTILE.INC doc] {1,3,2,4} at 0.3 = 1.9 1ms
+ ✓ src/lib/__tests__/support.test.js > Statistics > seeded RNG is reproducible and in [0,1) 24ms
+ ✓ src/lib/__tests__/support.test.js > Statistics > triangular(0, 3, 6) sample mean ≈ (a+b+c)/3 = 3 10ms
+ ✓ src/lib/__tests__/support.test.js > Statistics > normal(10, 2) sample mean/sd 24ms
+ ✓ src/lib/__tests__/support.test.js > Statistics > spearman of a monotone transform is 1 0ms
+ ✓ src/lib/__tests__/support.test.js > Monte Carlo > with no uncertain inputs every run equals the deterministic NPV 2ms
+ ✓ src/lib/__tests__/support.test.js > Monte Carlo > same seed => identical results; different seed => different 47ms
+ ✓ src/lib/__tests__/support.test.js > Monte Carlo > 10,000 runs: percentiles ordered, histogram sums to runs, revenue is top driver 62ms
+ ✓ src/lib/__tests__/support.test.js > Currency formatting > INR uses lakh/crore grouping 16ms
+ ✓ src/lib/__tests__/support.test.js > Currency formatting > USD uses thousand grouping 0ms
+ ✓ src/lib/__tests__/support.test.js > Currency formatting > compact labels 0ms
+ ✓ src/lib/__tests__/support.test.js > Currency formatting > parses typed numbers 0ms
+ ✓ src/lib/__tests__/support.test.js > Currency formatting > currency conversion round-trips and leaves NPV in proportion 0ms
+ ✓ src/lib/__tests__/support.test.js > CSV import > reads the sample assumptions file into the same inputs as the built-in sample 2ms
+ ✓ src/lib/__tests__/support.test.js > CSV import > reads a schedule file 1ms
+ ✓ src/lib/__tests__/support.test.js > CSV import > interprets bare "62" as 62% with a warning, and reports bad numbers 0ms
+ ✓ src/lib/__tests__/support.test.js > CSV import > accepts Indian-formatted quoted numbers 0ms
+ ✓ src/lib/__tests__/support.test.js > CSV import > export -> import round-trip 1ms
+ ✓ src/lib/__tests__/model.test.js > Cash-flow model (hand-checked) > offset tax mode rows 2ms
+ ✓ src/lib/__tests__/model.test.js > Cash-flow model (hand-checked) > [HAND] NPV = -750 + 75/1.1 + 75/1.21 = -619.835 1ms
+ ✓ src/lib/__tests__/model.test.js > Cash-flow model (hand-checked) > [HAND] carryforward mode: loss of 1000 shelters later profits 0ms
+ ✓ src/lib/__tests__/model.test.js > Cash-flow model (hand-checked) > [HAND] ROMI (Farris): (GP 400 - spend 1200) / 1200 = -0.6667 1ms
+ ✓ src/lib/__tests__/model.test.js > Cash-flow model (hand-checked) > terminal value lands only in final period and only in the withTV metrics 1ms
+ ✓ src/lib/__tests__/model.test.js > Cash-flow model (hand-checked) > monthly periodicity uses (1+r)^(1/12)-1 and annualises IRR 2ms
+ ✓ src/lib/__tests__/model.test.js > Cash-flow model (hand-checked) > schedule overrides flat forecast 0ms
+ ✓ src/lib/__tests__/model.test.js > Sample campaign cross-checked against numpy-financial [NPF] > NPV 0ms
+ ✓ src/lib/__tests__/model.test.js > Sample campaign cross-checked against numpy-financial [NPF] > monthly IRR 0ms
+ ✓ src/lib/__tests__/model.test.js > Sample campaign cross-checked against numpy-financial [NPF] > monthly MIRR (finance = reinvest = discount rate) 0ms
+ ✓ src/lib/__tests__/model.test.js > Edge cases at model level > negative cash flows throughout -> Reject, no IRR, never pays back 0ms
+ ✓ src/lib/__tests__/model.test.js > Edge cases at model level > zero discount rate: NPV = undiscounted sum; PB = discounted PB 1ms
+ ✓ src/lib/__tests__/model.test.js > Edge cases at model level > very long horizon (600 months) stays finite and fast 14ms
+ ✓ src/lib/__tests__/model.test.js > Edge cases at model level > late heavy spend creating a sign flip is detected as multiple-IRR risk 2ms
+ ✓ src/lib/__tests__/model.test.js > CLV > closed form equals brute-force discounted sum (start-of-period margins) 2ms
+ ✓ src/lib/__tests__/model.test.js > CLV > [HAND] m=100, r=0.8, d=10%: 100*1.1/0.3 = 366.67 = Gupta–Lehmann 266.67 + 100 0ms
+ ✓ src/lib/__tests__/model.test.js > CLV > unit economics: CAC = total outlay / customers 2ms
+ ✓ src/lib/__tests__/model.test.js > Sensitivity, switching values, scenarios > tornado is sorted by swing and revenue up => NPV up 2ms
+ ✓ src/lib/__tests__/model.test.js > Sensitivity, switching values, scenarios > switching value drives NPV to ~0 17ms
+ ✓ src/lib/__tests__/model.test.js > Sensitivity, switching values, scenarios > discount-rate switching value reproduces the annual IRR 6ms
+ ✓ src/lib/__tests__/model.test.js > Sensitivity, switching values, scenarios > switching value is null when NPV does not cross zero within -100%..+500% 7ms
+ ✓ src/lib/__tests__/model.test.js > Sensitivity, switching values, scenarios > base scenario reproduces base NPV; expected NPV is the weighted mean 6ms
+ ✓ src/lib/__tests__/model.test.js > Capital rationing > greedy-by-PI is NOT optimal with lumpy projects; exhaustive search finds the better set 1ms
+ ✓ src/lib/__tests__/model.test.js > Capital rationing > compareCampaigns ranks by NPV and by PI 3ms
+ ✓ src/lib/__tests__/finance.test.js > NPV vs Excel > [MS-NPV] example 1: NPV(10%, -10000, 3000, 4200, 6800) = $1,188.44 1ms
+ ✓ src/lib/__tests__/finance.test.js > NPV vs Excel > [MS-NPV] example 2: NPV(8%, 8000..14500) - 40000 = $1,922.06 0ms
+ ✓ src/lib/__tests__/finance.test.js > NPV vs Excel > [MS-NPV] example 2 with year-6 loss of 9000 = ($3,749.47) 0ms
+ ✓ src/lib/__tests__/finance.test.js > NPV vs Excel > [HAND] zero discount rate: NPV equals the simple sum 0ms
+ ✓ src/lib/__tests__/finance.test.js > IRR vs Excel > [MS-IRR] IRR(A2:A6) = -2.1% 3ms
+ ✓ src/lib/__tests__/finance.test.js > IRR vs Excel > [MS-IRR] IRR(A2:A7) = 8.7% 1ms
+ ✓ src/lib/__tests__/finance.test.js > IRR vs Excel > [MS-IRR] IRR(A2:A4, -10%) = -44.4% (no guess needed) 1ms
+ ✓ src/lib/__tests__/finance.test.js > IRR vs Excel > NPV at the IRR is ~0 1ms
+ ✓ src/lib/__tests__/finance.test.js > IRR edge cases > [HAND] multiple IRRs: -100, +230, -132 has roots 10% and 20% 7ms
+ ✓ src/lib/__tests__/finance.test.js > IRR edge cases > [HAND] Lorie–Savage pump problem: -1600, +10000, -10000 has roots 25% and 400% 1ms
+ ✓ src/lib/__tests__/finance.test.js > IRR edge cases > all-negative cash flows: no IRR, clear warning 0ms
+ ✓ src/lib/__tests__/finance.test.js > IRR edge cases > sign changes but no real root: 100, -300, 250 (discriminant < 0) 1ms
+ ✓ src/lib/__tests__/finance.test.js > IRR edge cases > very long horizon (1,200 periods) matches the annuity closed form 11ms
+ ✓ src/lib/__tests__/finance.test.js > IRR edge cases > very long horizon with large IRR does not overflow (600 periods) 7ms
+ ✓ src/lib/__tests__/finance.test.js > MIRR vs Excel > [MS-MIRR] 5-year MIRR(10%, 12%) ≈ 13% (12.61% per NPF) 0ms
+ ✓ src/lib/__tests__/finance.test.js > MIRR vs Excel > [MS-MIRR] 3-year MIRR ≈ -5% (-4.80% per NPF) 0ms
+ ✓ src/lib/__tests__/finance.test.js > MIRR vs Excel > [MS-MIRR] 5-year MIRR with 14% reinvest ≈ 13% (13.48% per NPF) 0ms
+ ✓ src/lib/__tests__/finance.test.js > MIRR vs Excel > returns null (Excel #DIV/0!) with no positive flows 0ms
+ ✓ src/lib/__tests__/finance.test.js > Payback > [HAND] simple payback = 2 + 100/300 = 2.333 periods 0ms
+ ✓ src/lib/__tests__/finance.test.js > Payback > [HAND] discounted payback @10% = 2 + 214.876/225.394 = 2.9533 0ms
+ ✓ src/lib/__tests__/finance.test.js > Payback > zero rate: discounted payback == simple payback 0ms
+ ✓ src/lib/__tests__/finance.test.js > Payback > never pays back 0ms
+ ✓ src/lib/__tests__/finance.test.js > Payback > flags a cumulative position that turns negative again 0ms
+ ✓ src/lib/__tests__/finance.test.js > Profitability index & rates > [HAND] PI = (NPV + I)/I for the MS-NPV example 2: 41,922.06/40,000 = 1.0481 0ms
+ ✓ src/lib/__tests__/finance.test.js > Profitability index & rates > PI = 1 exactly at breakeven 0ms
+ ✓ src/lib/__tests__/finance.test.js > Profitability index & rates > [HAND] 12% annual = 0.94888% monthly, and round-trips 0ms
+
+ Test Files  3 passed (3)
+      Tests  68 passed (68)
+   Start at  20:47:52
+   Duration  754ms (tests 69%, transform 16%, import 13%, worker 2%)
+
